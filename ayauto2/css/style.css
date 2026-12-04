@@ -494,6 +494,28 @@ body.menu-open .header { background: transparent; border-color: transparent; -we
 }
 .emblem__shine { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
+/* Touch screens (iPhone Safari): no canvas shine, no 3D layers, no filters on the logo.
+   Safari could paint the logo layer as a white square. */
+@media (hover: none), (pointer: coarse) {
+  .emblem__shine { display: none; }
+  .emblem__tilt { transform-style: flat; transform: none; }
+  .emblem__core { transform: none; }
+  .emblem__img { animation-name: emblemInLite; }
+  @keyframes emblemInLite {
+    0%   { opacity: 0; transform: scale(.55) rotate(-35deg); }
+    60%  { opacity: 1; }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes glowIn {
+    from { opacity: 0; transform: scale(.6); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  @keyframes glowPulse {
+    0%, 100% { opacity: 1;   transform: scale(1); }
+    50%      { opacity: .65; transform: scale(1.1); }
+  }
+}
+
 @media (max-width: 960px) {
   .hero { padding: calc(var(--header-h) + 16px) 0 130px; text-align: center; }
   .hero__inner { grid-template-columns: 1fr; gap: 8px; }

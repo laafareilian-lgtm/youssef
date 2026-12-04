@@ -222,7 +222,8 @@
   // Metallic light sweep, drawn on a canvas clipped to the logo's shape
   const canvas = $('#emblem-shine');
   const emblemImg = $('.emblem__img');
-  if (canvas && emblemImg && !reduceMotion && canvas.getContext) {
+  // Desktop only: on iPhone Safari the canvas could show up as a white square
+  if (canvas && emblemImg && !reduceMotion && finePointer && canvas.getContext) {
     const ctx = canvas.getContext('2d');
     const src = new Image();
     src.src = emblemImg.currentSrc || emblemImg.src;
