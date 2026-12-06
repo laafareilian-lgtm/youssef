@@ -23,7 +23,24 @@
   <link rel="preload" as="image" href="assets/img/emblem-640.webp" type="image/webp">
   <link rel="stylesheet" href="css/style.css">
 
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    (function () {
+      var d = document.documentElement, lang = 'fr';
+      d.classList.add('js');
+      try {
+        var q = (location.search.match(/[?&]lang=(fr|nl)/) || [])[1];
+        var saved = localStorage.getItem('ay-lang');
+        var nav = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+        lang = q || saved || (/^nl/i.test(nav) ? 'nl' : 'fr');
+      } catch (e) {}
+      if (lang === 'nl') {
+        // hide the page until the Dutch texts are in place (safety: shown anyway after 1.5 s)
+        d.classList.add('i18n-pending');
+        setTimeout(function () { d.classList.remove('i18n-pending'); }, 1500);
+      }
+      d.setAttribute('data-lang', lang);
+    })();
+  </script>
 
   <script type="application/ld+json">
   {
@@ -97,7 +114,7 @@
       <nav class="nav" id="nav" aria-label="Navigation principale">
         <ul class="nav__list">
           <li><a href="#services">Services</a></li>
-          <li><a href="#approche">Approche</a></li>
+          <li><a href="#depannage">Dépannage</a></li>
           <li><a href="#achat-vente">Achat / Vente</a></li>
           <li><a href="#atelier">Atelier</a></li>
           <li><a href="#avis">Avis</a></li>
@@ -108,6 +125,11 @@
           <span class="btn__wa"><svg><use href="#i-wa"/></svg></span> Écrire sur WhatsApp
         </a>
       </nav>
+
+      <div class="lang" role="group" aria-label="Langue / Taal">
+        <button class="lang__btn" type="button" data-set-lang="fr" lang="fr" aria-pressed="true" title="Français">FR</button>
+        <button class="lang__btn" type="button" data-set-lang="nl" lang="nl" aria-pressed="false" title="Nederlands">NL</button>
+      </div>
 
       <a class="btn btn--primary btn--sm header__cta" href="https://wa.me/32493975935" data-wa="Bonjour AY Auto Services, j'aimerais prendre rendez-vous pour mon véhicule." target="_blank" rel="noopener">
         <span class="btn__wa"><svg><use href="#i-wa"/></svg></span> Prendre RDV
@@ -439,6 +461,112 @@
       </div>
     </section>
 
+    <!-- ============ DÉPANNAGE ============ -->
+    <section class="section tow" id="depannage">
+      <div class="container tow__grid">
+        <div class="tow__intro">
+          <header class="reveal">
+            <p class="eyebrow">Dépannage</p>
+            <h2 class="section__title">En panne&nbsp;?<br> On vient vous chercher.</h2>
+            <p class="section__lead">Dites-nous où se trouve votre véhicule et où l'emmener. Nous vous répondons sur WhatsApp avec un délai et un prix.</p>
+          </header>
+          <ul class="tow__points reveal">
+            <li><span class="tow__icon"><svg><use href="#i-car"/></svg></span><span><strong>Remorquage</strong> vers notre atelier ou la destination de votre choix.</span></li>
+            <li><span class="tow__icon"><svg><use href="#i-nav"/></svg></span><span><strong>Votre position en un clic</strong>, inutile de chercher l'adresse.</span></li>
+            <li><span class="tow__icon"><svg><use href="#i-wa"/></svg></span><span><strong>Réponse rapide</strong> sur WhatsApp.</span></li>
+          </ul>
+        </div>
+
+        <form class="form tow__form reveal" id="tow-form" novalidate>
+          <h3 class="form__title"><svg><use href="#i-car"/></svg> Demande de dépannage</h3>
+
+          <div class="route">
+            <div class="field route__stop">
+              <span class="route__marker" aria-hidden="true">A</span>
+              <label for="t-from">Point de départ <span aria-hidden="true">*</span></label>
+              <div class="route__input">
+                <input id="t-from" name="from" type="text" required placeholder="Où se trouve le véhicule&nbsp;?">
+                <button class="route__btn" type="button" id="t-locate"><svg><use href="#i-nav"/></svg> <span>Ma position</span></button>
+              </div>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+            <div class="field route__stop">
+              <span class="route__marker route__marker--b" aria-hidden="true">B</span>
+              <label for="t-to">Destination <span aria-hidden="true">*</span></label>
+              <div class="route__input">
+                <input id="t-to" name="to" type="text" required placeholder="Où faut-il l'emmener&nbsp;?">
+                <button class="route__btn" type="button" id="t-garage"><svg><use href="#i-pin"/></svg> <span>Notre garage</span></button>
+              </div>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="form__row">
+            <div class="field">
+              <label for="t-brand">Marque du véhicule <span aria-hidden="true">*</span></label>
+              <input id="t-brand" name="brand" type="text" list="t-brands" required autocomplete="off" placeholder="Ex. Volkswagen Golf">
+              <datalist id="t-brands">
+                <option value="Audi"></option><option value="BMW"></option><option value="Citroën"></option><option value="Dacia"></option><option value="Fiat"></option><option value="Ford"></option><option value="Hyundai"></option><option value="Kia"></option><option value="Land Rover"></option><option value="Mercedes-Benz"></option><option value="Mini"></option><option value="Nissan"></option><option value="Opel"></option><option value="Peugeot"></option><option value="Porsche"></option><option value="Renault"></option><option value="Seat"></option><option value="Škoda"></option><option value="Tesla"></option><option value="Toyota"></option><option value="Volkswagen"></option><option value="Volvo"></option>
+              </datalist>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+            <fieldset class="field seg-field">
+              <legend>Transmission <span aria-hidden="true">*</span></legend>
+              <div class="seg">
+                <label class="seg__opt"><input type="radio" name="gearbox" value="manual" required> <span>Manuelle</span></label>
+                <label class="seg__opt"><input type="radio" name="gearbox" value="auto"> <span>Automatique</span></label>
+              </div>
+              <span class="field__error" aria-live="polite"></span>
+            </fieldset>
+          </div>
+
+          <div class="field">
+            <label for="t-issue">Type de problème <span aria-hidden="true">*</span></label>
+            <div class="select">
+              <select id="t-issue" name="issue" required>
+                <option value="">Choisissez…</option>
+                <option>Le véhicule ne démarre pas</option>
+                <option>Batterie à plat</option>
+                <option>Panne moteur</option>
+                <option>Pneu crevé</option>
+                <option>Accident</option>
+                <option>Boîte de vitesses ou embrayage</option>
+                <option>Surchauffe</option>
+                <option>Autre problème</option>
+              </select>
+            </div>
+            <span class="field__error" aria-live="polite"></span>
+          </div>
+
+          <div class="form__row">
+            <div class="field">
+              <label for="t-name">Nom &amp; prénom <span aria-hidden="true">*</span></label>
+              <input id="t-name" name="name" type="text" autocomplete="name" required placeholder="Jean Dupont">
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="t-phone">Téléphone <span aria-hidden="true">*</span></label>
+              <input id="t-phone" name="phone" type="tel" autocomplete="tel" required placeholder="0470 12 34 56">
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="t-details">Précisions</label>
+            <textarea id="t-details" name="details" rows="3" placeholder="Voyant allumé, bruit, véhicule accessible ou non…"></textarea>
+          </div>
+
+          <div class="form__actions">
+            <button class="btn btn--primary btn--lg" type="submit">
+              <span class="btn__wa"><svg><use href="#i-wa"/></svg></span> <span>Envoyer sur WhatsApp</span>
+            </button>
+          </div>
+          <p class="form__note">* Champs obligatoires. Votre demande s'ouvre dans WhatsApp, prête à être envoyée.</p>
+          <div class="form__status" id="tow-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
     <!-- ============ REVIEWS ============ -->
     <section class="section section--light" id="avis">
       <div class="container">
@@ -505,6 +633,8 @@
               <figcaption class="review__author"><span class="avatar" style="--c:#d9772b">A</span><span><strong>Alain Gulsatar</strong><small>Avis Google</small></span></figcaption>
             </figure>
           </div>
+
+          <p class="reviews__note" data-only-lang="nl" hidden>Originele Google-reviews, in het Frans geschreven.</p>
 
           <div class="reviews__controls">
             <div class="reviews__progress"><span id="reviews-progress"></span></div>
@@ -688,6 +818,7 @@
           <li><a href="#services">Réparation &amp; diagnostic</a></li>
           <li><a href="#services">Contrôle technique</a></li>
           <li><a href="#achat-vente">Achat / Vente de véhicules</a></li>
+          <li><a href="#depannage">Dépannage &amp; remorquage</a></li>
         </ul>
       </div>
 
@@ -739,6 +870,7 @@
     <button class="lightbox__nav lightbox__nav--next round-btn" type="button" aria-label="Photo suivante"><svg><use href="#i-chev-r"/></svg></button>
   </div>
 
+  <script src="js/i18n-nl.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

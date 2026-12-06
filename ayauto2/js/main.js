@@ -30,23 +30,139 @@
   const emailReady = () => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(CONFIG.email) && !/exemple|example/i.test(CONFIG.email);
 
   /* ---------------------------------------------------------
-     WhatsApp & e-mail links
+     Language (FR / NL)
+     The page is written in French. js/i18n-nl.js holds the Dutch version of every
+     text, keyed by the French text itself: switching language swaps text nodes and
+     attributes, switching back restores the originals.
      --------------------------------------------------------- */
-  $$('[data-wa]').forEach((a) => {
-    a.href = waLink(a.dataset.wa);
-    a.target = '_blank';
-    a.rel = 'noopener';
-  });
+  const NL = window.AY_NL || { text: {}, ui: {} };
+  const UI_FR = {
+    openNow: 'Ouvert maintenant · jusqu’à 18h',
+    closedReopen: 'Fermé · ouvre {when}',
+    reopens: 'Ouvre {when}',
+    todayAt10: 'aujourd’hui à 10h',
+    tomorrowAt10: 'demain à 10h',
+    mondayAt10: 'lundi à 10h',
+    contactForm: 'Formulaire de contact',
+    errName: 'Merci d’indiquer votre nom.',
+    errEmail: 'Adresse e-mail invalide.',
+    errPhone: 'Numéro de téléphone invalide.',
+    errMessage: 'Votre message est un peu court.',
+    send: 'Envoyer le message',
+    sending: 'Envoi en cours…',
+    sendWaAlt: 'l’envoyer sur WhatsApp',
+    emailNotReady: 'L’envoi par e-mail n’est pas encore disponible. Vous pouvez {wa}.',
+    sent: 'Merci ! Votre message a bien été envoyé. Nous revenons vers vous très vite.',
+    sendFailed: 'L’envoi n’a pas abouti. Vous pouvez <a href="{mailto}">l’envoyer depuis votre messagerie</a> ou {wa}.',
+    greeting: 'Bonjour AY Auto Services,',
+    from: 'De',
+    phone: 'Tél',
+    email: 'E-mail',
+    vehicle: 'Véhicule',
+    request: 'Demande',
+    // breakdown form
+    errFrom: 'Indiquez où se trouve le véhicule.',
+    errTo: 'Indiquez la destination.',
+    errBrand: 'Indiquez la marque du véhicule.',
+    errGearbox: 'Choisissez le type de boîte.',
+    errIssue: 'Choisissez le type de problème.',
+    errPhoneReq: 'Indiquez un numéro pour vous rappeler.',
+    gpsPosition: 'Ma position GPS',
+    geoUnavailable: 'La localisation n’est pas disponible. Saisissez l’adresse.',
+    geoFailed: 'Position introuvable. Autorisez la localisation ou saisissez l’adresse.',
+    towIntro: 'Bonjour AY Auto Services, j’ai besoin d’un dépannage.',
+    towFrom: 'Départ (A)',
+    towMap: 'Position sur la carte',
+    towTo: 'Destination (B)',
+    towVehicle: 'Véhicule',
+    towGearbox: 'Transmission',
+    towIssue: 'Problème',
+    towDetails: 'Précisions',
+    towName: 'Nom',
+    sep: ' : ',
+    menuOpen: 'Ouvrir le menu',
+    menuClose: 'Fermer le menu',
+    towSent: 'WhatsApp s’est ouvert avec votre demande. Il ne reste plus qu’à appuyer sur « Envoyer ».',
+  };
+  const norm = (s) => s.replace(/\s+/g, ' ').trim();
+  let lang = document.documentElement.getAttribute('data-lang') === 'nl' ? 'nl' : 'fr';
+  const t = (key, vars = {}) => {
+    const s = (lang === 'nl' && NL.ui && NL.ui[key]) || UI_FR[key] || key;
+    return s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+  };
 
-  $$('[data-email]').forEach((a) => {
-    if (emailReady()) {
-      a.href = `mailto:${CONFIG.email}`;
-      a.textContent = CONFIG.email;
-    } else {
-      a.href = '#contact';
-      a.textContent = 'Formulaire de contact';
-    }
-  });
+  const I18N_ATTRS = ['placeholder', 'aria-label', 'alt', 'title', 'data-wa', 'data-caption'];
+  const textOrig = new Map();   // text node -> French text
+  const attrOrig = [];          // [element, attribute, French value]
+  let titleOrig = document.title;
+  const collectI18n = () => {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => {
+        const p = n.parentNode;
+        if (!p || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.nodeName) || !norm(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    while (walker.nextNode()) textOrig.set(walker.currentNode, walker.currentNode.nodeValue);
+    $$(I18N_ATTRS.map((a) => `[${a}]`).join(',')).forEach((el) => {
+      I18N_ATTRS.forEach((a) => { if (el.hasAttribute(a)) attrOrig.push([el, a, el.getAttribute(a)]); });
+    });
+    const desc = $('meta[name="description"]');
+    if (desc) attrOrig.push([desc, 'content', desc.getAttribute('content')]);
+  };
+  const translate = (fr) => {
+    if (lang !== 'nl') return fr;
+    const nl = NL.text[norm(fr)];
+    if (nl === undefined) return fr;
+    const lead = fr.match(/^\s*/)[0];
+    const trail = fr.match(/\s*$/)[0];
+    return lead + nl + trail;
+  };
+
+  // Links that depend on the language (WhatsApp pre-filled messages, e-mail)
+  const refreshLinks = () => {
+    $$('[data-wa]').forEach((a) => {
+      a.href = waLink(a.dataset.wa);
+      a.target = '_blank';
+      a.rel = 'noopener';
+    });
+    $$('[data-email]').forEach((a) => {
+      if (emailReady()) {
+        a.href = `mailto:${CONFIG.email}`;
+        a.textContent = CONFIG.email;
+      } else {
+        a.href = '#contact';
+        a.textContent = t('contactForm');
+      }
+    });
+  };
+
+  const langListeners = [];
+  const applyLang = () => {
+    const root = document.documentElement;
+    root.lang = lang;
+    root.setAttribute('data-lang', lang);
+    textOrig.forEach((fr, node) => {
+      const v = translate(fr);
+      if (node.nodeValue !== v) node.nodeValue = v;
+    });
+    attrOrig.forEach(([el, a, fr]) => el.setAttribute(a, translate(fr)));
+    document.title = translate(titleOrig);
+    $$('[data-only-lang]').forEach((el) => { el.hidden = el.dataset.onlyLang !== lang; });
+    $$('[data-set-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)));
+    refreshLinks();
+    langListeners.forEach((fn) => fn());
+    root.classList.remove('i18n-pending');
+  };
+  const setLang = (l) => {
+    lang = l === 'nl' ? 'nl' : 'fr';
+    try { localStorage.setItem('ay-lang', lang); } catch (e) { /* private mode */ }
+    applyLang();
+  };
+
+  collectI18n();
+  applyLang();
+  $$('[data-set-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setLang)));
 
   const year = $('#year');
   if (year) year.textContent = new Date().getFullYear();
@@ -91,7 +207,7 @@
   const nav = $('#nav');
   const setMenu = (open) => {
     burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    burger.setAttribute('aria-label', t(open ? 'menuClose' : 'menuOpen'));
     nav.classList.toggle('is-open', open);
     document.body.classList.toggle('menu-open', open);
   };
@@ -100,7 +216,7 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); burger.focus(); }
   });
-  const desktopMq = window.matchMedia('(min-width: 1080px)');
+  const desktopMq = window.matchMedia('(min-width: 1240px)');
   const onDesktop = (e) => { if (e.matches) setMenu(false); };
   if (desktopMq.addEventListener) desktopMq.addEventListener('change', onDesktop);
   else desktopMq.addListener(onDesktop);
@@ -319,18 +435,18 @@
     if (isOpenDay(day) && minutes >= OPEN_FROM && minutes < OPEN_TO) {
       open = true;
     } else if (isOpenDay(day) && minutes < OPEN_FROM) {
-      reopen = 'aujourd’hui à 10h';
+      reopen = t('todayAt10');
     } else {
-      reopen = `${day === 6 ? 'lundi' : 'demain'} à 10h`;
+      reopen = t(day === 6 ? 'mondayAt10' : 'tomorrowAt10');
     }
-    const text = open ? 'Ouvert maintenant · jusqu’à 18h' : `Fermé · ouvre ${reopen}`;
+    const text = open ? t('openNow') : t('closedReopen', { when: reopen });
 
     // Hero: positive wording (WhatsApp messages are welcome at any time)
     const heroStatus = $('[data-open-status]');
     if (heroStatus) {
       heroStatus.classList.toggle('is-open', open);
       heroStatus.classList.toggle('is-closed', !open);
-      heroStatus.innerHTML = `<span class="dot"></span> ${open ? text : `Ouvre ${reopen}`}`;
+      heroStatus.innerHTML = `<span class="dot"></span> ${open ? text : t('reopens', { when: reopen })}`;
     }
     const card = $('[data-open-status-card]');
     if (card) {
@@ -342,6 +458,7 @@
   };
   updateStatus();
   setInterval(updateStatus, 60 * 1000);
+  langListeners.push(updateStatus);
 
   /* ---------------------------------------------------------
      Reviews carousel
@@ -503,6 +620,110 @@
   }
 
   /* ---------------------------------------------------------
+     Shared form helpers
+     --------------------------------------------------------- */
+  const PHONE_RE = /^\+?[\d\s./()-]{8,}$/;
+  const setError = (input, msg = '') => {
+    const field = input.closest('.field');
+    field.classList.toggle('has-error', Boolean(msg));
+    const err = $('.field__error', field);
+    if (err) err.textContent = msg;
+    input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  };
+
+  /* ---------------------------------------------------------
+     Breakdown / towing request → pre-filled WhatsApp message
+     --------------------------------------------------------- */
+  const tow = $('#tow-form');
+  if (tow) {
+    const g = tow.elements;
+    const statusBox = $('#tow-status');
+    const locateBtn = $('#t-locate');
+    const radios = $$('input[name="gearbox"]', tow);
+    let coords = null;
+
+    locateBtn.addEventListener('click', () => {
+      if (!('geolocation' in navigator) || !window.isSecureContext) {
+        setError(g.from, t('geoUnavailable'));
+        return;
+      }
+      locateBtn.classList.add('is-loading');
+      navigator.geolocation.getCurrentPosition((pos) => {
+        locateBtn.classList.remove('is-loading');
+        coords = { lat: pos.coords.latitude.toFixed(5), lng: pos.coords.longitude.toFixed(5) };
+        g.from.value = `${t('gpsPosition')} (${coords.lat}, ${coords.lng})`;
+        setError(g.from);
+      }, () => {
+        locateBtn.classList.remove('is-loading');
+        setError(g.from, t('geoFailed'));
+      }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+    });
+    g.from.addEventListener('input', () => { coords = null; });
+
+    $('#t-garage').addEventListener('click', () => {
+      g.to.value = 'AY Auto Services, Leuvensesteenweg 595, 1930 Zaventem';
+      setError(g.to);
+    });
+
+    const read = () => {
+      const gear = radios.find((r) => r.checked);
+      return {
+        from: g.from.value.trim(),
+        to: g.to.value.trim(),
+        brand: g.brand.value.trim(),
+        gearbox: gear ? gear.nextElementSibling.textContent.trim() : '',
+        issue: g.issue.value ? g.issue.options[g.issue.selectedIndex].text.trim() : '',
+        name: g.name.value.trim(),
+        phone: g.phone.value.trim(),
+        details: g.details.value.trim(),
+      };
+    };
+
+    const validate = () => {
+      const d = read();
+      let ok = true;
+      const check = (input, cond, msg) => { if (cond) { setError(input, msg); ok = false; } else setError(input); };
+      check(g.from, d.from.length < 3, t('errFrom'));
+      check(g.to, d.to.length < 3, t('errTo'));
+      check(g.brand, d.brand.length < 2, t('errBrand'));
+      check(radios[0], !d.gearbox, t('errGearbox'));
+      check(g.issue, !d.issue, t('errIssue'));
+      check(g.name, d.name.length < 2, t('errName'));
+      check(g.phone, !PHONE_RE.test(d.phone), d.phone ? t('errPhone') : t('errPhoneReq'));
+      return ok;
+    };
+    tow.addEventListener('input', () => { if (tow.dataset.tried) validate(); });
+    tow.addEventListener('change', () => { if (tow.dataset.tried) validate(); });
+    langListeners.push(() => { if (tow.dataset.tried) validate(); });
+
+    tow.addEventListener('submit', (e) => {
+      e.preventDefault();
+      tow.dataset.tried = '1';
+      if (!validate()) {
+        const firstError = $('.has-error input, .has-error select', tow);
+        if (firstError) firstError.focus();
+        return;
+      }
+      const d = read();
+      const kv = (k, v) => `${t(k)}${t('sep')}${v}`;
+      const lines = [t('towIntro'), '', kv('towFrom', d.from)];
+      if (coords) lines.push(kv('towMap', `https://maps.google.com/?q=${coords.lat},${coords.lng}`));
+      lines.push(
+        kv('towTo', d.to),
+        kv('towVehicle', d.brand),
+        kv('towGearbox', d.gearbox),
+        kv('towIssue', d.issue),
+      );
+      if (d.details) lines.push(kv('towDetails', d.details));
+      lines.push('', kv('towName', d.name), kv('phone', d.phone));
+
+      window.open(waLink(lines.join('\n')), '_blank', 'noopener');
+      statusBox.className = 'form__status is-success';
+      statusBox.textContent = t('towSent');
+    });
+  }
+
+  /* ---------------------------------------------------------
      Contact form: e-mail (FormSubmit)
      --------------------------------------------------------- */
   const form = $('#contact-form');
@@ -521,22 +742,14 @@
       message: f.message.value.trim(),
     });
 
-    const setError = (input, msg = '') => {
-      const field = input.closest('.field');
-      field.classList.toggle('has-error', Boolean(msg));
-      const err = $('.field__error', field);
-      if (err) err.textContent = msg;
-      input.setAttribute('aria-invalid', msg ? 'true' : 'false');
-    };
-
     const validate = () => {
       const d = read();
       let ok = true;
       const check = (input, cond, msg) => { if (cond) { setError(input, msg); ok = false; } else setError(input); };
-      check(f.name, d.name.length < 2, 'Merci d’indiquer votre nom.');
-      check(f.email, !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email), 'Adresse e-mail invalide.');
-      check(f.phone, d.phone !== '' && !/^\+?[\d\s./()-]{8,}$/.test(d.phone), 'Numéro de téléphone invalide.');
-      check(f.message, d.message.length < 5, 'Votre message est un peu court.');
+      check(f.name, d.name.length < 2, t('errName'));
+      check(f.email, !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email), t('errEmail'));
+      check(f.phone, d.phone !== '' && !PHONE_RE.test(d.phone), t('errPhone'));
+      check(f.message, d.message.length < 5, t('errMessage'));
       return ok;
     };
 
@@ -550,21 +763,22 @@
     };
 
     const summary = (d) => {
-      const lines = [d.message, '', `De : ${d.name || 'Client'}`];
-      if (d.phone) lines.push(`Tél : ${d.phone}`);
-      if (d.email) lines.push(`E-mail : ${d.email}`);
-      if (d.vehicle) lines.push(`Véhicule : ${d.vehicle}`);
-      lines.push(`Demande : ${d.service}`);
+      const kv = (k, v) => `${t(k)}${t('sep')}${v}`;
+      const lines = [d.message, '', kv('from', d.name || 'Client')];
+      if (d.phone) lines.push(kv('phone', d.phone));
+      if (d.email) lines.push(kv('email', d.email));
+      if (d.vehicle) lines.push(kv('vehicle', d.vehicle));
+      lines.push(kv('request', d.service));
       return lines.join('\n');
     };
 
     // Fallback only: if the e-mail cannot be sent, the message can still leave through WhatsApp
-    const waText = (d) => `Bonjour AY Auto Services,\n\n${summary(d)}`;
+    const waText = (d) => `${t('greeting')}\n\n${summary(d)}`;
 
     const setLoading = (on) => {
       submitBtn.classList.toggle('is-loading', on);
       submitBtn.disabled = on;
-      submitLabel.textContent = on ? 'Envoi en cours…' : 'Envoyer le message';
+      submitLabel.textContent = on ? t('sending') : t('send');
     };
 
     form.addEventListener('submit', async (e) => {
@@ -578,11 +792,11 @@
       }
 
       const d = read();
-      const waAlt = `<a href="${waLink(waText(d))}" target="_blank" rel="noopener">l’envoyer sur WhatsApp</a>`;
+      const waAlt = `<a href="${waLink(waText(d))}" target="_blank" rel="noopener">${t('sendWaAlt')}</a>`;
 
       if (!emailReady()) {
         console.warn('[AY Auto Services] CONFIG.email n’est pas configuré dans js/main.js');
-        status('error', `L’envoi par e-mail n’est pas encore disponible. Vous pouvez ${waAlt}.`);
+        status('error', t('emailNotReady', { wa: waAlt }));
         return;
       }
 
@@ -608,10 +822,10 @@
 
         form.reset();
         delete form.dataset.tried;
-        status('success', 'Merci ! Votre message a bien été envoyé. Nous revenons vers vous très vite.');
+        status('success', t('sent'));
       } catch (err) {
         const mailto = `mailto:${CONFIG.email}?subject=${encodeURIComponent(`Demande (${d.service}) de ${d.name}`)}&body=${encodeURIComponent(summary(d))}`;
-        status('error', `L’envoi n’a pas abouti. Vous pouvez <a href="${mailto}">l’envoyer depuis votre messagerie</a> ou ${waAlt}.`);
+        status('error', t('sendFailed', { mailto, wa: waAlt }));
       } finally {
         setLoading(false);
       }
