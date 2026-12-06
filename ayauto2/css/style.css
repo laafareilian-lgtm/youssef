@@ -322,11 +322,6 @@ body.menu-open .header { background: transparent; border-color: transparent; -we
 
 /* Desktop navigation bar */
 @media (min-width: 1240px) {
-  .header, .header.is-scrolled {
-    background: rgba(10, 10, 10, .65);
-    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-    border-bottom-color: rgba(255, 255, 255, .08);
-  }
   .header .brand { font-size: 14px; }
   .header .brand img { width: 34px; height: 34px; }
   .nav__list { gap: 24px; }
