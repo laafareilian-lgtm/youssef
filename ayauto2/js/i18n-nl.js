@@ -37,7 +37,7 @@ window.AY_NL = {
     "Prendre RDV sur WhatsApp": "Afspraak via WhatsApp",
     "Découvrir nos services": "Ontdek onze diensten",
     "Toutes marques": "Alle merken",
-    "Devis clair avant travaux": "Duidelijke offerte vooraf",
+    "Explications claires avant travaux": "Duidelijke uitleg vooraf",
 
     /* ---- Trust bar ---- */
     "Nos engagements": "Onze beloftes",
