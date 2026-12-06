@@ -51,8 +51,8 @@ window.AY_NL = {
 
     /* ---- Services ---- */
     "Nos services": "Onze diensten",
-    "Quatre métiers,": "Vier vakgebieden,",
-    "une seule exigence.": "één en dezelfde lat.",
+    "De l'entretien au dépannage,": "Van onderhoud tot pechhulp,",
+    "on s'occupe de tout.": "wij regelen alles.",
     "Citadines, SUV, sportives, utilitaires ou oldtimers : chaque véhicule qui entre à l'atelier est traité avec le même soin, quelle que soit sa marque.": "Stadswagens, SUV's, sportwagens, bestelwagens of oldtimers: elk voertuig dat onze werkplaats binnenrijdt, krijgt dezelfde zorg, ongeacht het merk.",
     "Entretien": "Onderhoud",
     "toutes marques": "alle merken",
@@ -78,6 +78,11 @@ window.AY_NL = {
     "de véhicules": "van voertuigen",
     "Vous cherchez un véhicule fiable ou souhaitez vendre le vôtre ? Nous vous accompagnons avec le regard et l'honnêteté d'un garagiste.": "Op zoek naar een betrouwbare wagen of wilt u de uwe verkopen? We begeleiden u met de blik en de eerlijkheid van een garagist.",
     "Découvrir l'achat / vente": "Meer over aan- & verkoop",
+    "& remorquage": "& takelen",
+    "Panne, batterie à plat, accident : nous venons chercher votre véhicule là où il se trouve et le remorquons jusqu'à l'atelier ou à la destination de votre choix.": "Pech, lege batterij, ongeval: we halen uw wagen op waar hij staat en takelen hem naar onze werkplaats of naar een bestemming naar keuze.",
+    "Panne": "Pech",
+    "Demander un dépannage": "Pechhulp aanvragen",
+    "Ford Kuga pris en charge à l'atelier, face avant démontée": "Ford Kuga in onze werkplaats, voorkant gedemonteerd",
     "Plusieurs véhicules de marques différentes, capot ouvert, dans l'atelier AY Auto Services": "Verschillende wagens van diverse merken met open motorkap in de werkplaats van AY Auto Services",
     "Moteur et boîte de vitesses déposés sur palette, devant le panneau AY Auto Services": "Uitgebouwde motor en versnellingsbak op een pallet, voor het bord van AY Auto Services",
     "Volkswagen Touareg sur pont élévateur, inspection du soubassement": "Volkswagen Touareg op de brug, controle van de onderkant",
