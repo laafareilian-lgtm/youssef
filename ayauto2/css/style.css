@@ -28,7 +28,7 @@
 
   --radius: 18px;
   --radius-lg: 26px;
-  --container: 1200px;
+  --container: 1720px;
   --gutter: clamp(20px, 5vw, 40px);
   --header-h: 76px;
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -149,7 +149,7 @@ table { border-collapse: collapse; }
 .btn--primary:hover::after { background-position: -30% 0; }
 
 .btn__wa {
-  display: grid; place-items: center;
+  display: grid; place-items: center; flex-shrink: 0;
   width: 28px; height: 28px; margin-left: -10px;
   border-radius: 50%;
   background: #1a1205; color: var(--wa);
@@ -313,6 +313,9 @@ body.menu-open .header { background: transparent; border-color: transparent; -we
 .lang__btn:hover { color: #fff; }
 .lang__btn[aria-pressed="true"] { background: var(--gold-grad); color: #1a1205; }
 @media (max-width: 1239px) { .lang { margin-left: auto; } .burger { margin-left: 10px; } }
+.header__cta { flex-shrink: 0; }
+/* Desktop: wider page margins that grow with the screen */
+@media (min-width: 1240px) { :root { --gutter: clamp(40px, 3.6vw, 80px); } }
 
 /* Dutch requested: keep the page hidden until the texts are swapped (removed by JS) */
 .i18n-pending body { visibility: hidden; }
