@@ -325,7 +325,7 @@ body.menu-open .header { background: transparent; border-color: transparent; -we
   .header .brand { font-size: 14px; }
   .header .brand img { width: 34px; height: 34px; }
   .nav__list { gap: 24px; }
-  .nav__list a { font-size: 14px; }
+  .nav__list a { font-size: 15.5px; }
   .lang__btn { height: 30px; font-size: 13.5px; }      /* + 3px padding + 1px border = 38px */
   .header__cta { --h: 38px; font-size: 13.5px; }
 }
