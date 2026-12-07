@@ -37,7 +37,6 @@ window.AY_NL = {
     "Prendre RDV sur WhatsApp": "Afspraak via WhatsApp",
     "Découvrir nos services": "Ontdek onze diensten",
     "Toutes marques": "Alle merken",
-    "Explications claires avant travaux": "Duidelijke uitleg vooraf",
 
     /* ---- Trust bar ---- */
     "Nos engagements": "Onze beloftes",
@@ -57,23 +56,12 @@ window.AY_NL = {
     "Entretien": "Onderhoud",
     "toutes marques": "alle merken",
     "Révision, vidange et filtres, freinage, pneus, distribution… Un entretien rigoureux, dans le respect des préconisations du constructeur, pour rouler l'esprit tranquille.": "Nazicht, olie en filters, remmen, banden, distributie… Grondig onderhoud volgens de voorschriften van de constructeur, zodat u met een gerust hart rijdt.",
-    "Révision": "Nazicht",
-    "Vidange & filtres": "Olie & filters",
-    "Freinage": "Remmen",
-    "Distribution": "Distributie",
     "Réparation": "Herstelling",
     "& diagnostic": "& diagnose",
     "Diagnostic électronique, mécanique moteur et boîte, électricité, trains roulants. Nous cherchons la vraie cause de la panne, puis nous vous l'expliquons avant d'intervenir.": "Elektronische diagnose, motor- en versnellingsbakmechaniek, elektriciteit, ophanging. We zoeken de echte oorzaak van de panne en leggen die uit voor we eraan beginnen.",
-    "Valise diagnostic": "Diagnosetoestel",
-    "Moteur & boîte": "Motor & versnellingsbak",
-    "Électricité": "Elektriciteit",
-    "Tous véhicules": "Alle voertuigen",
     "Contrôle": "Technische",
     "technique": "keuring",
     "Pré-contrôle complet, remise en conformité si nécessaire et prise en charge du passage : votre véhicule se présente au contrôle sans mauvaise surprise.": "Volledige voorkeuring, in orde brengen waar nodig en we brengen uw wagen zelf naar de keuring: geen onaangename verrassingen.",
-    "Pré-contrôle": "Voorkeuring",
-    "Mise en conformité": "In orde brengen",
-    "Prise en charge": "Wij gaan naar de keuring",
     "Achat & vente": "Aan- & verkoop",
     "de véhicules": "van voertuigen",
     "Vous cherchez un véhicule fiable ou souhaitez vendre le vôtre ? Nous vous accompagnons avec le regard et l'honnêteté d'un garagiste.": "Op zoek naar een betrouwbare wagen of wilt u de uwe verkopen? We begeleiden u met de blik en de eerlijkheid van een garagist.",
@@ -120,9 +108,6 @@ window.AY_NL = {
     "Acheter ou vendre,": "Kopen of verkopen,",
     "avec l'œil d'un garagiste.": "met de blik van een garagist.",
     "Un véhicule d'occasion, c'est d'abord une mécanique. Que vous cherchiez votre prochaine voiture ou que vous souhaitiez vendre la vôtre, nous vous accompagnons avec le même sérieux qu'à l'atelier.": "Een tweedehandswagen is in de eerste plaats mechaniek. Zoekt u uw volgende wagen of wilt u de uwe verkopen? We begeleiden u met dezelfde ernst als in de werkplaats.",
-    "Véhicules examinés par notre atelier": "Wagens nagekeken door onze werkplaats",
-    "Conseils honnêtes, sans pression": "Eerlijk advies, zonder druk",
-    "Rachat de votre véhicule": "Overname van uw wagen",
     "Parlons de votre projet": "Bespreek uw plannen",
 
     /* ---- Gallery ---- */
@@ -154,20 +139,27 @@ window.AY_NL = {
     "Photo suivante": "Volgende foto",
 
     /* ---- CTA band ---- */
-    "Un bruit suspect ? Un voyant allumé ?": "Een vreemd geluid? Een lampje dat brandt?",
     "Envoyez-nous une photo, une vidéo ou un vocal sur WhatsApp : on vous dit quoi faire.": "Stuur ons een foto, video of spraakbericht via WhatsApp: wij zeggen u wat te doen.",
 
+    /* ---- Warning lights panel ---- */
+    "Avis rapide sur WhatsApp": "Snel advies via WhatsApp",
+    "Un voyant s'allume ?": "Brandt er een lampje?",
+    "Un bruit suspect ?": "Een vreemd geluid?",
+    "×1000 tr/min": "×1000 t/min",
+
+    /* ---- Contact & breakdown (one card, two tabs) ---- */
+    "Une panne, une question ?": "Pech of een vraag?",
+    "On vous répond vite.": "Wij antwoorden snel.",
+    "Le plus rapide, c'est WhatsApp. Sinon, le formulaire vous permet de demander un dépannage ou de nous poser une question : nous vous répondons au plus vite.": "Het snelst gaat het via WhatsApp. Via het formulier kunt u ook pechhulp aanvragen of ons een vraag stellen: we antwoorden zo snel mogelijk.",
+    "Type de demande": "Soort aanvraag",
+    "Réponse sur WhatsApp": "Antwoord via WhatsApp",
+    "Question ou devis": "Vraag of offerte",
+    "Réponse par e-mail": "Antwoord per e-mail",
+    "En panne ? Dites-nous où se trouve votre véhicule et où l'emmener. Nous vous répondons sur WhatsApp avec un délai et un prix.": "Pech onderweg? Laat ons weten waar uw wagen staat en waar hij naartoe moet. We antwoorden via WhatsApp met een termijn en een prijs.",
+    "Une question, un devis ? Écrivez-nous, nous vous répondons par e-mail au plus vite.": "Een vraag of een offerte? Schrijf ons, we antwoorden zo snel mogelijk per e-mail.",
+
     /* ---- Breakdown / towing ---- */
-    "En panne ?": "Pech onderweg?",
-    "On vient vous chercher.": "Wij komen u halen.",
-    "Dites-nous où se trouve votre véhicule et où l'emmener. Nous vous répondons sur WhatsApp avec un délai et un prix.": "Laat ons weten waar uw wagen staat en waar hij naartoe moet. We antwoorden via WhatsApp met een termijn en een prijs.",
     "Remorquage": "Takelen",
-    "vers notre atelier ou la destination de votre choix.": "naar onze werkplaats of naar een bestemming naar keuze.",
-    "Votre position en un clic": "Uw locatie in één klik",
-    ", inutile de chercher l'adresse.": ", u hoeft het adres niet op te zoeken.",
-    "Réponse rapide": "Snel antwoord",
-    "sur WhatsApp.": "via WhatsApp.",
-    "Demande de dépannage": "Aanvraag pechhulp",
     "A": "A",
     "B": "B",
     "Point de départ": "Vertrekpunt",
@@ -233,15 +225,10 @@ window.AY_NL = {
 
     /* ---- Contact ---- */
     "Une question ?": "Een vraag?",
-    "Un devis ?": "Een offerte?",
-    "Le plus rapide, c'est WhatsApp. Vous préférez": "Het snelst gaat het via WhatsApp. Liever",
-    "l'e-mail ?": "per e-mail?",
-    "Remplissez le formulaire, nous vous répondons au plus vite.": "Vul het formulier in, we antwoorden zo snel mogelijk.",
     "0493 97 59 35 · photo, vidéo ou vocal": "0493 97 59 35 · foto, video of spraakbericht",
     "Sur ordinateur ?": "Op de computer?",
     "Scannez ce code avec votre téléphone pour ouvrir directement la conversation WhatsApp.": "Scan deze code met uw smartphone om meteen het WhatsApp-gesprek te openen.",
     "QR code pour ouvrir une conversation WhatsApp avec AY Auto Services": "QR-code om een WhatsApp-gesprek met AY Auto Services te openen",
-    "Envoyer un message": "Stuur een bericht",
     "Nom & prénom": "Naam & voornaam",
     "Jean Dupont": "Jan Peeters",
     "Téléphone": "Telefoon",
@@ -272,7 +259,6 @@ window.AY_NL = {
     "AY Auto Services · Tous droits réservés": "AY Auto Services · Alle rechten voorbehouden",
     "N° d'entreprise : BE 0XXX.XXX.XXX": "Ondernemingsnummer: BE 0XXX.XXX.XXX",
     "Nous écrire sur WhatsApp": "Stuur ons een WhatsApp",
-    "Une question ? Écrivez-nous": "Een vraag? Stuur ons een bericht",
     "Une question ? ": "Een vraag? ",
 
     /* ---- Pre-filled WhatsApp messages ---- */

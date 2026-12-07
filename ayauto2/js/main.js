@@ -224,13 +224,21 @@
   /* ---------------------------------------------------------
      Scroll-spy (active link in the menu)
      --------------------------------------------------------- */
+  // "Dépannage" and "Contact" lead to the same section: the open tab decides which one is lit
   const navLinks = $$('.nav__list a');
-  const spied = navLinks.map((a) => $(a.getAttribute('href'))).filter(Boolean);
+  const spied = navLinks.map((a) => $(a.getAttribute('href'))).filter((el) => el && el.tagName === 'SECTION');
+  let spyCurrent = '';
+  let contactTab = 'tow';
+  const markNav = () => {
+    const href = spyCurrent === 'contact' ? (contactTab === 'tow' ? '#depannage' : '#contact') : `#${spyCurrent}`;
+    navLinks.forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === href));
+  };
   if ('IntersectionObserver' in window) {
     const spy = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         if (!en.isIntersecting) return;
-        navLinks.forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === `#${en.target.id}`));
+        spyCurrent = en.target.id;
+        markNav();
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     spied.forEach((s) => spy.observe(s));
@@ -630,6 +638,56 @@
     if (err) err.textContent = msg;
     input.setAttribute('aria-invalid', msg ? 'true' : 'false');
   };
+
+  /* ---------------------------------------------------------
+     Contact card: two tabs (breakdown / question).
+     Links to #depannage open the first one, links to #contact the second.
+     --------------------------------------------------------- */
+  const tabList = $('.tabs[role="tablist"]');
+  if (tabList) {
+    const tabs = $$('[role="tab"]', tabList);
+    const setTab = (name, focus = false) => {
+      tabs.forEach((tab) => {
+        const on = tab.dataset.tab === name;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        $(`#${tab.getAttribute('aria-controls')}`).hidden = !on;
+        if (on && focus) tab.focus();
+      });
+      contactTab = name;
+      markNav();
+    };
+    tabs.forEach((tab) => tab.addEventListener('click', () => setTab(tab.dataset.tab)));
+    tabList.addEventListener('keydown', (e) => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+      e.preventDefault();
+      const i = tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
+      const next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1
+        : (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+      setTab(tabs[next].dataset.tab, true);
+    });
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href="#depannage"], a[href="#contact"]');
+      if (a) setTab(a.getAttribute('href') === '#depannage' ? 'tow' : 'msg');
+    });
+    if (location.hash === '#contact') setTab('msg');
+  }
+
+  /* ---------------------------------------------------------
+     Warning-lights panel: ignition sequence once in view
+     --------------------------------------------------------- */
+  const dash = $('#dash');
+  if (dash) {
+    if (reduceMotion || !('IntersectionObserver' in window)) dash.classList.add('is-done');
+    else {
+      const dashIo = new IntersectionObserver(([en]) => {
+        if (!en.isIntersecting) return;
+        dashIo.disconnect();
+        dash.classList.add('is-on');
+      }, { threshold: 0.35 });
+      dashIo.observe(dash);
+    }
+  }
 
   /* ---------------------------------------------------------
      Breakdown / towing request → pre-filled WhatsApp message

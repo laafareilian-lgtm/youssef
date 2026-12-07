@@ -116,9 +116,9 @@
           <li><a href="#services">Services</a></li>
           <li><a href="#achat-vente">Achat / Vente</a></li>
           <li><a href="#atelier">Atelier</a></li>
-          <li><a href="#depannage">Dépannage</a></li>
           <li><a href="#avis">Avis</a></li>
           <li><a href="#infos">Accès</a></li>
+          <li><a href="#depannage">Dépannage</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
         <a class="btn btn--primary nav__cta" href="https://wa.me/32493975935" data-wa="Bonjour AY Auto Services, j'aimerais prendre rendez-vous pour mon véhicule." target="_blank" rel="noopener">
@@ -174,12 +174,6 @@
             </a>
             <a class="btn btn--ghost btn--lg" href="#services">Découvrir nos services</a>
           </div>
-
-          <ul class="hero__facts">
-            <li><svg><use href="#i-check"/></svg> Toutes marques</li>
-            <li><svg><use href="#i-check"/></svg> Explications claires avant travaux</li>
-            <li class="hero__status" data-open-status><span class="dot"></span> Lun – Sam · 10h – 18h</li>
-          </ul>
         </div>
 
         <!-- Animated emblem -->
@@ -262,9 +256,7 @@
               <div class="svc-step__body reveal">
                 <span class="svc-step__num">01</span>
                 <h3 class="svc-step__title">Entretien<br> toutes marques</h3>
-                <p class="svc-step__text">Révision, vidange et filtres, freinage, pneus, distribution… Un entretien rigoureux, dans le respect des préconisations du constructeur, pour rouler l'esprit tranquille.</p>
-                <ul class="svc-step__keys"><li>Révision</li><li>Vidange &amp; filtres</li><li>Freinage</li><li>Distribution</li></ul>
-              </div>
+                <p class="svc-step__text">Révision, vidange et filtres, freinage, pneus, distribution… Un entretien rigoureux, dans le respect des préconisations du constructeur, pour rouler l'esprit tranquille.</p>              </div>
             </li>
 
             <li class="svc-step">
@@ -272,9 +264,7 @@
               <div class="svc-step__body reveal">
                 <span class="svc-step__num">02</span>
                 <h3 class="svc-step__title">Réparation<br> &amp; diagnostic</h3>
-                <p class="svc-step__text">Diagnostic électronique, mécanique moteur et boîte, électricité, trains roulants. Nous cherchons la vraie cause de la panne, puis nous vous l'expliquons avant d'intervenir.</p>
-                <ul class="svc-step__keys"><li>Valise diagnostic</li><li>Moteur &amp; boîte</li><li>Électricité</li><li>Tous véhicules</li></ul>
-              </div>
+                <p class="svc-step__text">Diagnostic électronique, mécanique moteur et boîte, électricité, trains roulants. Nous cherchons la vraie cause de la panne, puis nous vous l'expliquons avant d'intervenir.</p>              </div>
             </li>
 
             <li class="svc-step">
@@ -282,9 +272,7 @@
               <div class="svc-step__body reveal">
                 <span class="svc-step__num">03</span>
                 <h3 class="svc-step__title">Contrôle<br> technique</h3>
-                <p class="svc-step__text">Pré-contrôle complet, remise en conformité si nécessaire et prise en charge du passage&nbsp;: votre véhicule se présente au contrôle sans mauvaise surprise.</p>
-                <ul class="svc-step__keys"><li>Pré-contrôle</li><li>Mise en conformité</li><li>Prise en charge</li></ul>
-              </div>
+                <p class="svc-step__text">Pré-contrôle complet, remise en conformité si nécessaire et prise en charge du passage&nbsp;: votre véhicule se présente au contrôle sans mauvaise surprise.</p>              </div>
             </li>
 
             <li class="svc-step">
@@ -404,11 +392,6 @@
             <h2 class="section__title">Acheter ou vendre,<br> avec l'œil d'un garagiste.</h2>
             <p class="section__lead">Un véhicule d'occasion, c'est d'abord une mécanique. Que vous cherchiez votre prochaine voiture ou que vous souhaitiez vendre la vôtre, nous vous accompagnons avec le même sérieux qu'à l'atelier.</p>
           </header>
-          <ul class="checks reveal">
-            <li><svg><use href="#i-check"/></svg> Véhicules examinés par notre atelier</li>
-            <li><svg><use href="#i-check"/></svg> Conseils honnêtes, sans pression</li>
-            <li><svg><use href="#i-check"/></svg> Rachat de votre véhicule</li>
-          </ul>
           <div class="trade__ctas reveal">
             <a class="btn btn--primary" href="https://wa.me/32493975935" data-wa="Bonjour AY Auto Services, je vous contacte au sujet de l'achat / la vente d'un véhicule&nbsp;: " target="_blank" rel="noopener">
               <span class="btn__wa"><svg><use href="#i-wa"/></svg></span> Parlons de votre projet
@@ -462,124 +445,43 @@
       </div>
     </section>
 
-    <!-- ============ CTA BAND ============ -->
-    <section class="cta-band">
+    <!-- ============ WARNING LIGHTS (advice on WhatsApp) ============ -->
+    <section class="dash-band" aria-labelledby="dash-title">
       <div class="container">
-        <div class="cta-band__inner reveal">
-          <div>
-            <h2 class="cta-band__title">Un bruit suspect&nbsp;? Un voyant allumé&nbsp;?</h2>
-            <p>Envoyez-nous une photo, une vidéo ou un vocal sur WhatsApp&nbsp;: on vous dit quoi faire.</p>
+        <div class="dash reveal" id="dash">
+          <!-- Instrument cluster: needle sweep + bulb check when it comes into view -->
+          <div class="dash__cluster" aria-hidden="true">
+            <svg class="dash__gauge" viewBox="0 0 240 206">
+              <path class="dash__track" d="M49.29 190.71A100 100 0 1 1 190.71 190.71"/>
+              <path class="dash__ticks" pathLength="270" d="M49.29 190.71A100 100 0 1 1 190.71 190.71"/>
+              <path class="dash__ticks dash__ticks--major" pathLength="270" d="M49.29 190.71A100 100 0 1 1 190.71 190.71"/>
+              <path class="dash__ticks dash__ticks--red" pathLength="45" d="M220 120A100 100 0 0 1 190.71 190.71"/>
+              <g class="dash__nums">
+                <text x="66.3" y="173.7">0</text><text x="44" y="120">1</text><text x="66.3" y="66.3">2</text><text x="120" y="44">3</text><text x="173.7" y="66.3">4</text><text x="196" y="120">5</text><text x="173.7" y="173.7">6</text>
+              </g>
+              <text class="dash__unit" x="120" y="88">×1000 tr/min</text>
+              <g class="dash__needle"><path d="M120 128V30"/></g>
+              <circle class="dash__hub" cx="120" cy="120" r="9"/>
+            </svg>
+            <ul class="dash__lights">
+              <li class="dash__light dash__light--keep" style="--i:0; --c:#ffb547"><svg viewBox="0 0 24 24"><path d="M7 9h2.5V7h5v2H17l2 2h1.5v5H19l-2 2H9.5L7 16H5v-2.5H3.5v-2H5V9z"/><path d="M9 5h6M12 5v2"/></svg></li>
+              <li class="dash__light" style="--i:1; --c:#ff5a4f"><svg viewBox="0 0 24 24"><path d="M2.5 10.5h3L7 9h5l1 1.5h2.5l5-2.5-3.5 7.5a1.5 1.5 0 0 1-1.4.9H8.5A1.5 1.5 0 0 1 7 14.9V12H4a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M9.5 9V7.2M8 7.2h3"/><path d="M21.6 15.4c0 .8-.5 1.3-1.1 1.3s-1.1-.5-1.1-1.3.8-1.8 1.1-2.2c.3.4 1.1 1.4 1.1 2.2z"/></svg></li>
+              <li class="dash__light" style="--i:2; --c:#ff5a4f"><svg viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="11" rx="1.8"/><path d="M6.5 7.5v-2h3v2M14.5 7.5v-2h3v2M6.5 13H10M14 13h3.5M15.75 11.25v3.5"/></svg></li>
+              <li class="dash__light" style="--i:3; --c:#ff5a4f"><svg viewBox="0 0 24 24"><path d="M10.5 12.6V5a1.5 1.5 0 0 1 3 0v7.6a3 3 0 1 1-3 0z"/><path d="M13.5 6.5H16M13.5 9H16"/><path d="M3 20c1.5 0 1.5 1 3 1s1.5-1 3-1M15 20c1.5 0 1.5 1 3 1s1.5-1 3-1"/></svg></li>
+              <li class="dash__light" style="--i:4; --c:#ff5a4f"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><path d="M12 9v3.4M12 14.9v.1"/><path d="M5.2 6.5a8.5 8.5 0 0 0 0 11M18.8 6.5a8.5 8.5 0 0 1 0 11"/></svg></li>
+              <li class="dash__light" style="--i:5; --c:#ffb547"><svg viewBox="0 0 24 24"><path d="M6.6 5.5C4.9 7.5 4 9.8 4 12.2c0 2.2.7 4.2 1.9 5.8h12.2c1.2-1.6 1.9-3.6 1.9-5.8 0-2.4-.9-4.7-2.6-6.7"/><path d="M5.8 20.8h1.8M9.6 20.8h1.8M13.6 20.8h1.8M17.4 20.8h1.8"/><path d="M12 8v4.6M12 15.4v.1"/></svg></li>
+            </ul>
           </div>
-          <a class="btn btn--dark btn--lg" href="https://wa.me/32493975935" data-wa="Bonjour AY Auto Services, j'ai un souci avec mon véhicule&nbsp;: " target="_blank" rel="noopener">
-            <span class="btn__wa"><svg><use href="#i-wa"/></svg></span> Écrire sur WhatsApp
-          </a>
+
+          <div class="dash__copy">
+            <p class="eyebrow">Avis rapide sur WhatsApp</p>
+            <h2 class="dash__title" id="dash-title">Un voyant s'allume&nbsp;?<br> Un bruit suspect&nbsp;?</h2>
+            <p class="dash__text">Envoyez-nous une photo, une vidéo ou un vocal sur WhatsApp&nbsp;: on vous dit quoi faire.</p>
+            <a class="btn btn--primary btn--lg" href="https://wa.me/32493975935" data-wa="Bonjour AY Auto Services, j'ai un souci avec mon véhicule&nbsp;: " target="_blank" rel="noopener">
+              <span class="btn__wa"><svg><use href="#i-wa"/></svg></span> Écrire sur WhatsApp
+            </a>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ============ DÉPANNAGE ============ -->
-    <section class="section tow" id="depannage">
-      <div class="container tow__grid">
-        <div class="tow__intro">
-          <header class="reveal">
-            <p class="eyebrow">Dépannage</p>
-            <h2 class="section__title">En panne&nbsp;?<br> On vient vous chercher.</h2>
-            <p class="section__lead">Dites-nous où se trouve votre véhicule et où l'emmener. Nous vous répondons sur WhatsApp avec un délai et un prix.</p>
-          </header>
-          <ul class="tow__points reveal">
-            <li><span class="tow__icon"><svg><use href="#i-car"/></svg></span><span><strong>Remorquage</strong> vers notre atelier ou la destination de votre choix.</span></li>
-            <li><span class="tow__icon"><svg><use href="#i-nav"/></svg></span><span><strong>Votre position en un clic</strong>, inutile de chercher l'adresse.</span></li>
-            <li><span class="tow__icon"><svg><use href="#i-wa"/></svg></span><span><strong>Réponse rapide</strong> sur WhatsApp.</span></li>
-          </ul>
-        </div>
-
-        <form class="form tow__form reveal" id="tow-form" novalidate>
-          <h3 class="form__title"><svg><use href="#i-car"/></svg> Demande de dépannage</h3>
-
-          <div class="route">
-            <div class="field route__stop">
-              <span class="route__marker" aria-hidden="true">A</span>
-              <label for="t-from">Point de départ <span aria-hidden="true">*</span></label>
-              <div class="route__input">
-                <input id="t-from" name="from" type="text" required placeholder="Où se trouve le véhicule&nbsp;?">
-                <button class="route__btn" type="button" id="t-locate"><svg><use href="#i-nav"/></svg> <span>Ma position</span></button>
-              </div>
-              <span class="field__error" aria-live="polite"></span>
-            </div>
-            <div class="field route__stop">
-              <span class="route__marker route__marker--b" aria-hidden="true">B</span>
-              <label for="t-to">Destination <span aria-hidden="true">*</span></label>
-              <div class="route__input">
-                <input id="t-to" name="to" type="text" required placeholder="Où faut-il l'emmener&nbsp;?">
-                <button class="route__btn" type="button" id="t-garage"><svg><use href="#i-pin"/></svg> <span>Notre garage</span></button>
-              </div>
-              <span class="field__error" aria-live="polite"></span>
-            </div>
-          </div>
-
-          <div class="form__row">
-            <div class="field">
-              <label for="t-brand">Marque du véhicule <span aria-hidden="true">*</span></label>
-              <input id="t-brand" name="brand" type="text" list="t-brands" required autocomplete="off" placeholder="Ex. Volkswagen Golf">
-              <datalist id="t-brands">
-                <option value="Audi"></option><option value="BMW"></option><option value="Citroën"></option><option value="Dacia"></option><option value="Fiat"></option><option value="Ford"></option><option value="Hyundai"></option><option value="Kia"></option><option value="Land Rover"></option><option value="Mercedes-Benz"></option><option value="Mini"></option><option value="Nissan"></option><option value="Opel"></option><option value="Peugeot"></option><option value="Porsche"></option><option value="Renault"></option><option value="Seat"></option><option value="Škoda"></option><option value="Tesla"></option><option value="Toyota"></option><option value="Volkswagen"></option><option value="Volvo"></option>
-              </datalist>
-              <span class="field__error" aria-live="polite"></span>
-            </div>
-            <fieldset class="field seg-field">
-              <legend>Transmission <span aria-hidden="true">*</span></legend>
-              <div class="seg">
-                <label class="seg__opt"><input type="radio" name="gearbox" value="manual" required> <span>Manuelle</span></label>
-                <label class="seg__opt"><input type="radio" name="gearbox" value="auto"> <span>Automatique</span></label>
-              </div>
-              <span class="field__error" aria-live="polite"></span>
-            </fieldset>
-          </div>
-
-          <div class="field">
-            <label for="t-issue">Type de problème <span aria-hidden="true">*</span></label>
-            <div class="select">
-              <select id="t-issue" name="issue" required>
-                <option value="">Choisissez…</option>
-                <option>Le véhicule ne démarre pas</option>
-                <option>Batterie à plat</option>
-                <option>Panne moteur</option>
-                <option>Pneu crevé</option>
-                <option>Accident</option>
-                <option>Boîte de vitesses ou embrayage</option>
-                <option>Surchauffe</option>
-                <option>Autre problème</option>
-              </select>
-            </div>
-            <span class="field__error" aria-live="polite"></span>
-          </div>
-
-          <div class="form__row">
-            <div class="field">
-              <label for="t-name">Nom &amp; prénom <span aria-hidden="true">*</span></label>
-              <input id="t-name" name="name" type="text" autocomplete="name" required placeholder="Jean Dupont">
-              <span class="field__error" aria-live="polite"></span>
-            </div>
-            <div class="field">
-              <label for="t-phone">Téléphone <span aria-hidden="true">*</span></label>
-              <input id="t-phone" name="phone" type="tel" autocomplete="tel" required placeholder="0470 12 34 56">
-              <span class="field__error" aria-live="polite"></span>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="t-details">Précisions</label>
-            <textarea id="t-details" name="details" rows="3" placeholder="Voyant allumé, bruit, véhicule accessible ou non…"></textarea>
-          </div>
-
-          <div class="form__actions">
-            <button class="btn btn--primary btn--lg" type="submit">
-              <span class="btn__wa"><svg><use href="#i-wa"/></svg></span> <span>Envoyer sur WhatsApp</span>
-            </button>
-          </div>
-          <p class="form__note">* Champs obligatoires. Votre demande s'ouvre dans WhatsApp, prête à être envoyée.</p>
-          <div class="form__status" id="tow-status" role="status" aria-live="polite"></div>
-        </form>
       </div>
     </section>
 
@@ -724,14 +626,14 @@
       </div>
     </section>
 
-    <!-- ============ CONTACT ============ -->
+    <!-- ============ CONTACT & DÉPANNAGE ============ -->
     <section class="section contact" id="contact">
       <div class="container contact__grid">
         <div class="contact__intro">
           <header class="reveal">
             <p class="eyebrow">Contact</p>
-            <h2 class="section__title">Une question&nbsp;?<br> Un devis&nbsp;?</h2>
-            <p class="section__lead">Le plus rapide, c'est WhatsApp. Vous préférez <span class="nowrap">l'e-mail&nbsp;?</span> Remplissez le formulaire, nous vous répondons au plus vite.</p>
+            <h2 class="section__title">Une panne, une question&nbsp;?<br> On vous répond vite.</h2>
+            <p class="section__lead">Le plus rapide, c'est WhatsApp. Sinon, le formulaire vous permet de demander un dépannage ou de nous poser une question&nbsp;: nous vous répondons au plus vite.</p>
           </header>
 
           <a class="wa-card reveal" href="https://wa.me/32493975935" data-wa="Bonjour AY Auto Services, " target="_blank" rel="noopener">
@@ -749,69 +651,172 @@
           </div>
         </div>
 
-        <form class="form reveal" id="contact-form" novalidate>
-          <h3 class="form__title"><svg><use href="#i-mail"/></svg> Envoyer un message</h3>
-
-          <div class="form__row">
-            <div class="field">
-              <label for="f-name">Nom &amp; prénom <span aria-hidden="true">*</span></label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Jean Dupont">
-              <span class="field__error" aria-live="polite"></span>
-            </div>
-            <div class="field">
-              <label for="f-phone">Téléphone</label>
-              <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="0470 12 34 56">
-              <span class="field__error" aria-live="polite"></span>
-            </div>
-          </div>
-
-          <div class="form__row">
-            <div class="field">
-              <label for="f-email">E-mail <span aria-hidden="true">*</span></label>
-              <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="vous@exemple.be">
-              <span class="field__error" aria-live="polite"></span>
-            </div>
-            <div class="field">
-              <label for="f-vehicle">Véhicule</label>
-              <input id="f-vehicle" name="vehicle" type="text" placeholder="Marque, modèle, année">
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="f-service">Votre demande concerne</label>
-            <div class="select">
-              <select id="f-service" name="service">
-                <option>Entretien</option>
-                <option>Réparation / diagnostic</option>
-                <option>Contrôle technique</option>
-                <option>Achat d'un véhicule</option>
-                <option>Vente de mon véhicule</option>
-                <option>Autre demande</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="f-message">Message <span aria-hidden="true">*</span></label>
-            <textarea id="f-message" name="message" rows="5" required placeholder="Décrivez votre besoin&nbsp;: symptômes, entretien souhaité, disponibilités…"></textarea>
-            <span class="field__error" aria-live="polite"></span>
-          </div>
-
-          <!-- Anti-spam (hidden) -->
-          <div class="hp" aria-hidden="true">
-            <label for="f-company">Ne pas remplir</label>
-            <input id="f-company" name="_honey" type="text" tabindex="-1" autocomplete="off">
-          </div>
-
-          <div class="form__actions">
-            <button class="btn btn--primary btn--lg" type="submit" id="form-submit">
-              <svg class="btn__icon"><use href="#i-send"/></svg> <span>Envoyer le message</span>
+        <div class="form contact-card reveal" id="depannage">
+          <div class="tabs" role="tablist" aria-label="Type de demande">
+            <button class="tabs__btn" type="button" role="tab" id="tab-tow" aria-controls="panel-tow" aria-selected="true" data-tab="tow">
+              <svg><use href="#i-car"/></svg>
+              <span><strong>Dépannage</strong><small>Réponse sur WhatsApp</small></span>
+            </button>
+            <button class="tabs__btn" type="button" role="tab" id="tab-msg" aria-controls="panel-msg" aria-selected="false" tabindex="-1" data-tab="msg">
+              <svg><use href="#i-mail"/></svg>
+              <span><strong>Question ou devis</strong><small>Réponse par e-mail</small></span>
             </button>
           </div>
 
-          <p class="form__note">* Champs obligatoires. Vos données servent uniquement à répondre à votre demande.</p>
-          <div class="form__status" id="form-status" role="status" aria-live="polite"></div>
-        </form>
+          <div class="tabs__panel" id="panel-tow" role="tabpanel" aria-labelledby="tab-tow">
+            <p class="contact-card__intro">En panne&nbsp;? Dites-nous où se trouve votre véhicule et où l'emmener. Nous vous répondons sur WhatsApp avec un délai et un prix.</p>
+            <form id="tow-form" novalidate>
+              <div class="route">
+                <div class="field route__stop">
+                  <span class="route__marker" aria-hidden="true">A</span>
+                  <label for="t-from">Point de départ <span aria-hidden="true">*</span></label>
+                  <div class="route__input">
+                    <input id="t-from" name="from" type="text" required placeholder="Où se trouve le véhicule&nbsp;?">
+                    <button class="route__btn" type="button" id="t-locate"><svg><use href="#i-nav"/></svg> <span>Ma position</span></button>
+                  </div>
+                  <span class="field__error" aria-live="polite"></span>
+                </div>
+                <div class="field route__stop">
+                  <span class="route__marker route__marker--b" aria-hidden="true">B</span>
+                  <label for="t-to">Destination <span aria-hidden="true">*</span></label>
+                  <div class="route__input">
+                    <input id="t-to" name="to" type="text" required placeholder="Où faut-il l'emmener&nbsp;?">
+                    <button class="route__btn" type="button" id="t-garage"><svg><use href="#i-pin"/></svg> <span>Notre garage</span></button>
+                  </div>
+                  <span class="field__error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form__row">
+                <div class="field">
+                  <label for="t-brand">Marque du véhicule <span aria-hidden="true">*</span></label>
+                  <input id="t-brand" name="brand" type="text" list="t-brands" required autocomplete="off" placeholder="Ex. Volkswagen Golf">
+                  <datalist id="t-brands">
+                    <option value="Audi"></option><option value="BMW"></option><option value="Citroën"></option><option value="Dacia"></option><option value="Fiat"></option><option value="Ford"></option><option value="Hyundai"></option><option value="Kia"></option><option value="Land Rover"></option><option value="Mercedes-Benz"></option><option value="Mini"></option><option value="Nissan"></option><option value="Opel"></option><option value="Peugeot"></option><option value="Porsche"></option><option value="Renault"></option><option value="Seat"></option><option value="Škoda"></option><option value="Tesla"></option><option value="Toyota"></option><option value="Volkswagen"></option><option value="Volvo"></option>
+                  </datalist>
+                  <span class="field__error" aria-live="polite"></span>
+                </div>
+                <fieldset class="field seg-field">
+                  <legend>Transmission <span aria-hidden="true">*</span></legend>
+                  <div class="seg">
+                    <label class="seg__opt"><input type="radio" name="gearbox" value="manual" required> <span>Manuelle</span></label>
+                    <label class="seg__opt"><input type="radio" name="gearbox" value="auto"> <span>Automatique</span></label>
+                  </div>
+                  <span class="field__error" aria-live="polite"></span>
+                </fieldset>
+              </div>
+
+              <div class="field">
+                <label for="t-issue">Type de problème <span aria-hidden="true">*</span></label>
+                <div class="select">
+                  <select id="t-issue" name="issue" required>
+                    <option value="">Choisissez…</option>
+                    <option>Le véhicule ne démarre pas</option>
+                    <option>Batterie à plat</option>
+                    <option>Panne moteur</option>
+                    <option>Pneu crevé</option>
+                    <option>Accident</option>
+                    <option>Boîte de vitesses ou embrayage</option>
+                    <option>Surchauffe</option>
+                    <option>Autre problème</option>
+                  </select>
+                </div>
+                <span class="field__error" aria-live="polite"></span>
+              </div>
+
+              <div class="form__row">
+                <div class="field">
+                  <label for="t-name">Nom &amp; prénom <span aria-hidden="true">*</span></label>
+                  <input id="t-name" name="name" type="text" autocomplete="name" required placeholder="Jean Dupont">
+                  <span class="field__error" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                  <label for="t-phone">Téléphone <span aria-hidden="true">*</span></label>
+                  <input id="t-phone" name="phone" type="tel" autocomplete="tel" required placeholder="0470 12 34 56">
+                  <span class="field__error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="t-details">Précisions</label>
+                <textarea id="t-details" name="details" rows="3" placeholder="Voyant allumé, bruit, véhicule accessible ou non…"></textarea>
+              </div>
+
+              <div class="form__actions">
+                <button class="btn btn--primary btn--lg" type="submit">
+                  <span class="btn__wa"><svg><use href="#i-wa"/></svg></span> <span>Envoyer sur WhatsApp</span>
+                </button>
+              </div>
+              <p class="form__note">* Champs obligatoires. Votre demande s'ouvre dans WhatsApp, prête à être envoyée.</p>
+              <div class="form__status" id="tow-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <div class="tabs__panel" id="panel-msg" role="tabpanel" aria-labelledby="tab-msg" hidden>
+            <p class="contact-card__intro">Une question, un devis&nbsp;? Écrivez-nous, nous vous répondons par e-mail au plus vite.</p>
+            <form id="contact-form" novalidate>
+              <div class="form__row">
+                <div class="field">
+                  <label for="f-name">Nom &amp; prénom <span aria-hidden="true">*</span></label>
+                  <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Jean Dupont">
+                  <span class="field__error" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                  <label for="f-phone">Téléphone</label>
+                  <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="0470 12 34 56">
+                  <span class="field__error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form__row">
+                <div class="field">
+                  <label for="f-email">E-mail <span aria-hidden="true">*</span></label>
+                  <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="vous@exemple.be">
+                  <span class="field__error" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                  <label for="f-vehicle">Véhicule</label>
+                  <input id="f-vehicle" name="vehicle" type="text" placeholder="Marque, modèle, année">
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="f-service">Votre demande concerne</label>
+                <div class="select">
+                  <select id="f-service" name="service">
+                    <option>Entretien</option>
+                    <option>Réparation / diagnostic</option>
+                    <option>Contrôle technique</option>
+                    <option>Achat d'un véhicule</option>
+                    <option>Vente de mon véhicule</option>
+                    <option>Autre demande</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="f-message">Message <span aria-hidden="true">*</span></label>
+                <textarea id="f-message" name="message" rows="5" required placeholder="Décrivez votre besoin&nbsp;: symptômes, entretien souhaité, disponibilités…"></textarea>
+                <span class="field__error" aria-live="polite"></span>
+              </div>
+
+              <!-- Anti-spam (hidden) -->
+              <div class="hp" aria-hidden="true">
+                <label for="f-company">Ne pas remplir</label>
+                <input id="f-company" name="_honey" type="text" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="form__actions">
+                <button class="btn btn--primary btn--lg" type="submit" id="form-submit">
+                  <svg class="btn__icon"><use href="#i-send"/></svg> <span>Envoyer le message</span>
+                </button>
+              </div>
+
+              <p class="form__note">* Champs obligatoires. Vos données servent uniquement à répondre à votre demande.</p>
+              <div class="form__status" id="form-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
       </div>
     </section>
   </main>
