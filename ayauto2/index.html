@@ -690,10 +690,7 @@
               <div class="form__row">
                 <div class="field">
                   <label for="t-brand">Marque du véhicule <span aria-hidden="true">*</span></label>
-                  <input id="t-brand" name="brand" type="text" list="t-brands" required autocomplete="off" placeholder="Ex. Volkswagen Golf">
-                  <datalist id="t-brands">
-                    <option value="Audi"></option><option value="BMW"></option><option value="Citroën"></option><option value="Dacia"></option><option value="Fiat"></option><option value="Ford"></option><option value="Hyundai"></option><option value="Kia"></option><option value="Land Rover"></option><option value="Mercedes-Benz"></option><option value="Mini"></option><option value="Nissan"></option><option value="Opel"></option><option value="Peugeot"></option><option value="Porsche"></option><option value="Renault"></option><option value="Seat"></option><option value="Škoda"></option><option value="Tesla"></option><option value="Toyota"></option><option value="Volkswagen"></option><option value="Volvo"></option>
-                  </datalist>
+                  <input id="t-brand" name="brand" type="text" required autocomplete="off" placeholder="Ex. Volkswagen" data-brands>
                   <span class="field__error" aria-live="polite"></span>
                 </div>
                 <fieldset class="field seg-field">
@@ -776,7 +773,7 @@
                 </div>
                 <div class="field">
                   <label for="f-vehicle">Véhicule</label>
-                  <input id="f-vehicle" name="vehicle" type="text" placeholder="Marque, modèle, année">
+                  <input id="f-vehicle" name="vehicle" type="text" autocomplete="off" placeholder="Marque, modèle, année" data-brands="prefix">
                 </div>
               </div>
 

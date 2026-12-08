@@ -79,6 +79,7 @@
     towIssue: 'Problème',
     towDetails: 'Précisions',
     towName: 'Nom',
+    useTyped: 'Utiliser « {v} »',
     sep: ' : ',
     menuOpen: 'Ouvrir le menu',
     menuClose: 'Fermer le menu',
@@ -640,6 +641,257 @@
   };
 
   /* ---------------------------------------------------------
+     Custom menus (replace the browser's white lists)
+     - [data-brands]: brand field with search; "prefix" fills the brand and lets
+       the visitor go on typing (model, year)
+     - .select > select: dropdown in the site's style; the native <select> stays
+       underneath and keeps the value the forms read
+     --------------------------------------------------------- */
+  const BRANDS = ['Alfa Romeo', 'Audi', 'BMW', 'Citroën', 'Cupra', 'Dacia', 'DS', 'Fiat', 'Ford', 'Honda',
+    'Hyundai', 'Jaguar', 'Jeep', 'Kia', 'Land Rover', 'Lexus', 'Mazda', 'Mercedes-Benz', 'MG', 'Mini',
+    'Mitsubishi', 'Nissan', 'Opel', 'Peugeot', 'Porsche', 'Renault', 'Seat', 'Škoda', 'Smart', 'Subaru',
+    'Suzuki', 'Tesla', 'Toyota', 'Volkswagen', 'Volvo'];
+  const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const openMenus = new Set();
+  const placeMenu = (anchor, list) => {
+    list.classList.remove('menu--up');
+    const r = anchor.getBoundingClientRect();
+    if (list.classList.contains('menu--grid')) {
+      // brand grid: wider than the field, but kept inside the form
+      const box = (anchor.closest('form') || anchor.parentElement).getBoundingClientRect();
+      const w = Math.min(640, box.width);
+      list.style.width = `${w}px`;
+      list.style.left = `${Math.min(0, box.right - r.left - w)}px`;
+      list.style.right = 'auto';
+    }
+    const h = Math.min(list.scrollHeight, 300);
+    const below = innerHeight - r.bottom;
+    if (below < h + 20 && r.top > below) list.classList.add('menu--up');
+  };
+  const makeMenu = (id, labelId) => {
+    const list = document.createElement('ul');
+    list.className = 'menu';
+    list.id = `${id}-menu`;
+    list.setAttribute('role', 'listbox');
+    if (labelId) list.setAttribute('aria-labelledby', labelId);
+    list.hidden = true;
+    list.addEventListener('pointerdown', (e) => e.preventDefault());   // keep focus in the field
+    return list;
+  };
+  const optionEl = (id, i, selected) => {
+    const li = document.createElement('li');
+    li.className = 'menu__opt';
+    li.id = `${id}-opt-${i}`;
+    li.setAttribute('role', 'option');
+    li.setAttribute('aria-selected', String(selected));
+    li.dataset.i = i;
+    return li;
+  };
+  const labelFor = (el) => {
+    const label = $(`label[for="${el.id}"]`);
+    if (label && !label.id) label.id = `${el.id}-label`;
+    return label ? label.id : '';
+  };
+  document.addEventListener('pointerdown', (e) => {
+    openMenus.forEach((m) => { if (!m.root.contains(e.target)) m.close(); });
+  });
+
+  const enhanceCombo = (input) => {
+    const prefix = input.dataset.brands === 'prefix';
+    const root = document.createElement('div');
+    root.className = `combo${prefix ? '' : ' combo--chevron'}`;
+    input.parentNode.insertBefore(root, input);
+    root.append(input);
+    const list = makeMenu(input.id, labelFor(input));
+    list.classList.add('menu--grid');
+    root.append(list);
+    input.setAttribute('role', 'combobox');
+    input.setAttribute('aria-autocomplete', 'list');
+    input.setAttribute('aria-expanded', 'false');
+    input.setAttribute('aria-controls', list.id);
+    let items = [];
+    let active = -1;
+
+    const api = { root };
+    const close = () => {
+      list.hidden = true; root.classList.remove('is-open'); openMenus.delete(api);
+      input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); active = -1;
+    };
+    const setActive = (i) => {
+      const lis = $$('.menu__opt', list);
+      if (!lis.length) return;
+      active = (i + lis.length) % lis.length;
+      lis.forEach((li, k) => li.classList.toggle('is-active', k === active));
+      input.setAttribute('aria-activedescendant', lis[active].id);
+      lis[active].scrollIntoView({ block: 'nearest' });
+    };
+    const render = (keepActive) => {
+      const q = prefix ? input.value.trimStart() : input.value.trim();
+      const fq = fold(q);
+      // "prefix" field: once a brand is followed by a space, the visitor types the model
+      if (prefix && BRANDS.some((b) => fq.startsWith(`${fold(b)} `))) { close(); return; }
+      const starts = BRANDS.filter((b) => fold(b).startsWith(fq));
+      const inner = fq ? BRANDS.filter((b) => !fold(b).startsWith(fq) && fold(b).includes(fq)) : [];
+      items = starts.concat(inner);
+      list.innerHTML = '';
+      items.forEach((b, i) => {
+        const li = optionEl(input.id, i, fold(b) === fq);
+        const at = fq ? fold(b).indexOf(fq) : -1;
+        if (at >= 0) {
+          const mark = document.createElement('mark');
+          mark.textContent = b.slice(at, at + fq.length);
+          li.append(b.slice(0, at), mark, b.slice(at + fq.length));
+        } else li.textContent = b;
+        list.append(li);
+      });
+      if (!prefix && q && !items.length) {
+        const li = optionEl(input.id, items.length, false);
+        li.classList.add('menu__opt--free');
+        li.textContent = t('useTyped', { v: q });
+        li.dataset.free = '1';
+        list.append(li);
+      }
+      if (!list.children.length) { close(); return; }
+      list.hidden = false; root.classList.add('is-open'); openMenus.add(api);
+      input.setAttribute('aria-expanded', 'true');
+      placeMenu(root, list);
+      if (keepActive && fq) setActive(0); else { active = -1; input.removeAttribute('aria-activedescendant'); }
+    };
+    const choose = (li) => {
+      if (!li.dataset.free) {
+        const b = items[+li.dataset.i];
+        input.value = prefix ? `${b} ` : b;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      close();
+      if (prefix) input.setSelectionRange(input.value.length, input.value.length);
+    };
+    api.close = close;
+
+    input.addEventListener('focus', () => render(false));
+    input.addEventListener('click', () => { if (list.hidden) render(false); });
+    input.addEventListener('input', (e) => { if (e.isTrusted) render(true); });
+    input.addEventListener('blur', close);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (list.hidden) render(false);
+        setActive(active < 0 ? (e.key === 'ArrowDown' ? 0 : -1) : active + (e.key === 'ArrowDown' ? 1 : -1));
+      } else if (e.key === 'Enter' && !list.hidden && active >= 0) {
+        e.preventDefault();
+        choose($$('.menu__opt', list)[active]);
+      } else if (e.key === 'Escape' && !list.hidden) {
+        e.preventDefault(); close();
+      }
+    });
+    list.addEventListener('click', (e) => { const li = e.target.closest('.menu__opt'); if (li) choose(li); });
+  };
+
+  const enhanceSelect = (select) => {
+    const root = select.closest('.select');
+    const id = select.id;
+    const labelId = labelFor(select);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dd__btn';
+    btn.setAttribute('role', 'combobox');
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false');
+    const value = document.createElement('span');
+    value.className = 'dd__value';
+    value.id = `${id}-value`;
+    btn.append(value);
+    btn.setAttribute('aria-labelledby', `${labelId} ${value.id}`.trim());
+    const list = makeMenu(id, labelId);
+    btn.setAttribute('aria-controls', list.id);
+    select.classList.add('dd__native');
+    select.tabIndex = -1;
+    select.setAttribute('aria-hidden', 'true');
+    root.classList.add('is-enhanced');
+    root.append(btn, list);
+    // the label and the error focus still target the <select>: hand focus over to the button
+    select.addEventListener('focus', () => btn.focus());
+
+    const opts = () => Array.from(select.options).filter((o) => o.value !== '');
+    let active = -1;
+    let typed = '';
+    let typedAt = 0;
+    const api = { root };
+    const sync = () => {
+      const o = select.options[select.selectedIndex];
+      value.textContent = o ? o.text : '';
+      btn.classList.toggle('is-placeholder', !o || o.value === '');
+    };
+    const render = () => {
+      list.innerHTML = '';
+      opts().forEach((o, i) => {
+        const li = optionEl(id, i, o.selected);
+        li.textContent = o.text;
+        list.append(li);
+      });
+    };
+    const setActive = (i) => {
+      const lis = $$('.menu__opt', list);
+      active = Math.max(0, Math.min(lis.length - 1, i));
+      lis.forEach((li, k) => li.classList.toggle('is-active', k === active));
+      btn.setAttribute('aria-activedescendant', lis[active].id);
+      lis[active].scrollIntoView({ block: 'nearest' });
+    };
+    const open = () => {
+      render();
+      list.hidden = false; root.classList.add('is-open'); openMenus.add(api);
+      btn.setAttribute('aria-expanded', 'true');
+      placeMenu(root, list);
+      const sel = opts().findIndex((o) => o.selected);
+      setActive(sel >= 0 ? sel : 0);
+    };
+    const close = () => {
+      list.hidden = true; root.classList.remove('is-open'); openMenus.delete(api);
+      btn.setAttribute('aria-expanded', 'false'); btn.removeAttribute('aria-activedescendant');
+    };
+    const choose = (i) => {
+      const o = opts()[i];
+      if (o) {
+        select.selectedIndex = o.index;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      sync(); close(); btn.focus();
+    };
+    api.close = close;
+
+    btn.addEventListener('click', () => (list.hidden ? open() : close()));
+    btn.addEventListener('blur', close);
+    btn.addEventListener('keydown', (e) => {
+      const isOpen = !list.hidden;
+      if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) {
+        e.preventDefault();
+        if (!isOpen) { open(); return; }
+        const last = opts().length - 1;
+        setActive(e.key === 'Home' ? 0 : e.key === 'End' ? last : active + (e.key === 'ArrowDown' ? 1 : -1));
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (isOpen) choose(active); else open();
+      } else if (e.key === 'Escape' && isOpen) {
+        e.preventDefault(); close();
+      } else if (e.key.length === 1 && /\S/.test(e.key)) {
+        // type-ahead: jump to the first option starting with the letters typed
+        typed = (Date.now() - typedAt > 700 ? '' : typed) + fold(e.key);
+        typedAt = Date.now();
+        const i = opts().findIndex((o) => fold(o.text).startsWith(typed));
+        if (i >= 0) { if (!isOpen) open(); setActive(i); }
+      }
+    });
+    list.addEventListener('click', (e) => { const li = e.target.closest('.menu__opt'); if (li) choose(+li.dataset.i); });
+    select.addEventListener('change', sync);
+    if (select.form) select.form.addEventListener('reset', () => setTimeout(sync));
+    langListeners.push(() => { sync(); if (!list.hidden) render(); });
+    sync();
+  };
+
+  $$('[data-brands]').forEach(enhanceCombo);
+  $$('.select > select').forEach(enhanceSelect);
+
+  /* ---------------------------------------------------------
      Contact card: two tabs (breakdown / question).
      Links to #depannage open the first one, links to #contact the second.
      --------------------------------------------------------- */
@@ -758,7 +1010,7 @@
       e.preventDefault();
       tow.dataset.tried = '1';
       if (!validate()) {
-        const firstError = $('.has-error input, .has-error select', tow);
+        const firstError = $('.has-error input, .has-error .dd__btn, .has-error select', tow);
         if (firstError) firstError.focus();
         return;
       }
