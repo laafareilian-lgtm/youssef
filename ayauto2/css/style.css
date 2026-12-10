@@ -705,12 +705,6 @@ body.menu-open .header { background: transparent; border-color: transparent; -we
   font-size: clamp(1.05rem, 1rem + .3vw, 1.25rem); line-height: 1.65;
   color: rgba(244, 242, 238, .74);
 }
-.svc-step__keys { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-.svc-step__keys li {
-  padding: 8px 16px; border-radius: 999px;
-  border: 1px solid var(--line-2);
-  font-size: 14.5px; font-weight: 600; color: rgba(244, 242, 238, .86);
-}
 .svc-step__link {
   align-self: flex-start;
   display: inline-flex; align-items: center; gap: 10px;

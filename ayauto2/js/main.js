@@ -11,8 +11,8 @@
     // Numéro WhatsApp Business au format international, sans "+" ni espaces.
     whatsapp: '32493975935',
 
-    // ⚠️ À REMPLACER par l'adresse e-mail du garage : c'est là qu'arrivent les messages du formulaire.
-    email: 'VOTRE-EMAIL@exemple.com',
+    // Adresse e-mail du garage : c'est là qu'arrivent les messages du formulaire.
+    email: 'a.y.autoservices@hotmail.com',
 
     // Service d'envoi d'e-mails sans serveur (https://formsubmit.co).
     // Au tout premier envoi, FormSubmit envoie un e-mail d'activation à l'adresse ci-dessus :

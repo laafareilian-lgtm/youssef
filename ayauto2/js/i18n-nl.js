@@ -68,9 +68,8 @@ window.AY_NL = {
     "Découvrir l'achat / vente": "Meer over aan- & verkoop",
     "& remorquage": "& takelen",
     "Panne, batterie à plat, accident : nous venons chercher votre véhicule là où il se trouve et le remorquons jusqu'à l'atelier ou à la destination de votre choix.": "Pech, lege batterij, ongeval: we halen uw wagen op waar hij staat en takelen hem naar onze werkplaats of naar een bestemming naar keuze.",
-    "Panne": "Pech",
     "Demander un dépannage": "Pechhulp aanvragen",
-    "Ford Kuga pris en charge à l'atelier, face avant démontée": "Ford Kuga in onze werkplaats, voorkant gedemonteerd",
+    "Mercedes Classe C chargée sur un plateau de dépannage, rampes abaissées": "Mercedes C-Klasse op een takelwagen geladen, oprijplaten neergelaten",
     "Plusieurs véhicules de marques différentes, capot ouvert, dans l'atelier AY Auto Services": "Verschillende wagens van diverse merken met open motorkap in de werkplaats van AY Auto Services",
     "Moteur et boîte de vitesses déposés sur palette, devant le panneau AY Auto Services": "Uitgebouwde motor en versnellingsbak op een pallet, voor het bord van AY Auto Services",
     "Volkswagen Touareg sur pont élévateur, inspection du soubassement": "Volkswagen Touareg op de brug, controle van de onderkant",
@@ -159,7 +158,6 @@ window.AY_NL = {
     "Une question, un devis ? Écrivez-nous, nous vous répondons par e-mail au plus vite.": "Een vraag of een offerte? Schrijf ons, we antwoorden zo snel mogelijk per e-mail.",
 
     /* ---- Breakdown / towing ---- */
-    "Remorquage": "Takelen",
     "A": "A",
     "B": "B",
     "Point de départ": "Vertrekpunt",
@@ -257,7 +255,7 @@ window.AY_NL = {
     "Lundi – Samedi": "Maandag – zaterdag",
     "/ 5 · 18 avis": "/ 5 · 18 reviews",
     "AY Auto Services · Tous droits réservés": "AY Auto Services · Alle rechten voorbehouden",
-    "N° d'entreprise : BE 0XXX.XXX.XXX": "Ondernemingsnummer: BE 0XXX.XXX.XXX",
+    "AY Auto Services SRL · TVA BE 1030.308.858": "AY Auto Services BV · btw BE 1030.308.858",
     "Nous écrire sur WhatsApp": "Stuur ons een WhatsApp",
     "Une question ? ": "Een vraag? ",
 
