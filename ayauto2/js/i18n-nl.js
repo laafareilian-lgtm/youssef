@@ -2,13 +2,18 @@
    AY Auto Services · Nederlandse vertaling
    Each key is the French text exactly as it appears on the page
    (spaces collapsed). If a French text changes in index.html,
-   change its key here too, or it will stay in French.
+   change its key here too, then run: python tools/build-nl.py
+   (it writes nl/index.html and lists the texts left in French).
+   "text" is used by that script, "ui" by js/main.js on the Dutch page.
    ========================================================= */
 window.AY_NL = {
   text: {
     /* ---- Head ---- */
-    "AY Auto Services · Garage multimarque à Zaventem | Entretien, réparation, contrôle technique": "AY Auto Services · Garage voor alle merken in Zaventem | Onderhoud, herstelling, keuring",
-    "AY Auto Services, garage multimarque à Zaventem : entretien toutes marques, réparation & diagnostic, contrôle technique, achat et vente de véhicules. 4,9/5 sur Google. Devis rapide sur WhatsApp.": "AY Auto Services, garage voor alle merken in Zaventem: onderhoud, herstelling & diagnose, voorbereiding op de keuring, aan- en verkoop van voertuigen. 4,9/5 op Google. Snelle offerte via WhatsApp.",
+    "Garage AY Auto Services à Zaventem · Entretien, réparation, dépannage": "Garage AY Auto Services in Zaventem · Onderhoud, herstelling, pechhulp",
+    "AY Auto Services, garage multimarque à Zaventem : entretien, réparation, contrôle technique, dépannage et remorquage, achat et vente. 4,9/5 sur Google.": "AY Auto Services, garage voor alle merken in Zaventem: onderhoud, herstelling, keuring, pechhulp en takeldienst, aan- en verkoop. 4,9/5 op Google.",
+    "AY Auto Services, votre garage de confiance à Zaventem": "AY Auto Services, uw vertrouwde garage in Zaventem",
+    "Entretien toutes marques, réparation & diagnostic, contrôle technique, dépannage & remorquage, achat et vente de véhicules. 4,9/5 sur Google.": "Onderhoud van alle merken, herstelling & diagnose, keuring, pechhulp & takeldienst, aan- en verkoop van voertuigen. 4,9/5 op Google.",
+    "AY Auto Services, garage multimarque à Zaventem": "AY Auto Services, garage voor alle merken in Zaventem",
 
     /* ---- Header ---- */
     "Aller au contenu": "Naar de inhoud",
@@ -24,8 +29,6 @@ window.AY_NL = {
     "Écrire sur WhatsApp": "Stuur ons een WhatsApp",
     "Prendre RDV": "Afspraak maken",
     "Ouvrir le menu": "Menu openen",
-    "Français": "Frans",
-    "Nederlands": "Nederlands",
 
     /* ---- Hero ---- */
     "18 avis Google": "18 Google-reviews",
@@ -33,7 +36,7 @@ window.AY_NL = {
     "Votre garage": "Uw garage",
     "de confiance": "van vertrouwen",
     "à Zaventem.": "in Zaventem.",
-    "Entretien toutes marques, réparation & diagnostic, contrôle technique, achat et vente de véhicules. Un travail soigné, des explications claires et jamais de travaux inutiles.": "Onderhoud van alle merken, herstelling & diagnose, voorbereiding op de keuring, aan- en verkoop van voertuigen. Verzorgd werk, duidelijke uitleg en nooit onnodige werken.",
+    "Entretien toutes marques, réparation & diagnostic, contrôle technique, dépannage & remorquage, achat et vente de véhicules. Un travail soigné, des explications claires et jamais de travaux inutiles.": "Onderhoud van alle merken, herstelling & diagnose, voorbereiding op de keuring, pechhulp & takeldienst, aan- en verkoop van voertuigen. Verzorgd werk, duidelijke uitleg en nooit onnodige werken.",
     "Prendre RDV sur WhatsApp": "Afspraak via WhatsApp",
     "Découvrir nos services": "Ontdek onze diensten",
     "Toutes marques": "Alle merken",
@@ -218,7 +221,6 @@ window.AY_NL = {
     "Dimanche": "Zondag",
     "Fermé": "Gesloten",
     "WhatsApp : 0493 97 59 35": "WhatsApp: 0493 97 59 35",
-    "Formulaire de contact": "Contactformulier",
     "Carte Google Maps : AY Auto Services, Leuvensesteenweg 595, 1930 Zaventem": "Google Maps-kaart: AY Auto Services, Leuvensesteenweg 595, 1930 Zaventem",
 
     /* ---- Contact ---- */
@@ -247,12 +249,13 @@ window.AY_NL = {
     "* Champs obligatoires. Vos données servent uniquement à répondre à votre demande.": "* Verplichte velden. Uw gegevens dienen enkel om uw vraag te beantwoorden.",
 
     /* ---- Footer ---- */
-    "Garage multimarque à Zaventem. Entretien, réparation & diagnostic, contrôle technique, achat et vente de véhicules.": "Garage voor alle merken in Zaventem. Onderhoud, herstelling & diagnose, voorbereiding op de keuring, aan- en verkoop van voertuigen.",
+    "Garage multimarque à Zaventem. Entretien, réparation & diagnostic, contrôle technique, dépannage & remorquage, achat et vente de véhicules.": "Garage voor alle merken in Zaventem. Onderhoud, herstelling & diagnose, voorbereiding op de keuring, pechhulp & takeldienst, aan- en verkoop van voertuigen.",
     "Entretien toutes marques": "Onderhoud alle merken",
     "Réparation & diagnostic": "Herstelling & diagnose",
     "Achat / Vente de véhicules": "Aan- & verkoop van voertuigen",
     "Dépannage & remorquage": "Pechhulp & takelen",
     "Lundi – Samedi": "Maandag – zaterdag",
+    "Lun – Sam · 10h – 18h": "Ma – Za · 10u – 18u",
     "/ 5 · 18 avis": "/ 5 · 18 reviews",
     "AY Auto Services · Tous droits réservés": "AY Auto Services · Alle rechten voorbehouden",
     "AY Auto Services SRL · TVA BE 1030.308.858": "AY Auto Services BV · btw BE 1030.308.858",

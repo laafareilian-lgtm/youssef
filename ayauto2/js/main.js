@@ -31,9 +31,9 @@
 
   /* ---------------------------------------------------------
      Language (FR / NL)
-     The page is written in French. js/i18n-nl.js holds the Dutch version of every
-     text, keyed by the French text itself: switching language swaps text nodes and
-     attributes, switching back restores the originals.
+     One static page per language: index.html (French) and nl/index.html (Dutch,
+     generated from index.html + js/i18n-nl.js by tools/build-nl.py). The texts
+     written by this script come from UI_FR below or AY_NL.ui (loaded on the Dutch page).
      --------------------------------------------------------- */
   const NL = window.AY_NL || { text: {}, ui: {} };
   const UI_FR = {
@@ -85,39 +85,10 @@
     menuClose: 'Fermer le menu',
     towSent: 'WhatsApp s’est ouvert avec votre demande. Il ne reste plus qu’à appuyer sur « Envoyer ».',
   };
-  const norm = (s) => s.replace(/\s+/g, ' ').trim();
-  let lang = document.documentElement.getAttribute('data-lang') === 'nl' ? 'nl' : 'fr';
+  const lang = document.documentElement.lang === 'nl' ? 'nl' : 'fr';
   const t = (key, vars = {}) => {
     const s = (lang === 'nl' && NL.ui && NL.ui[key]) || UI_FR[key] || key;
     return s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
-  };
-
-  const I18N_ATTRS = ['placeholder', 'aria-label', 'alt', 'title', 'data-wa', 'data-caption'];
-  const textOrig = new Map();   // text node -> French text
-  const attrOrig = [];          // [element, attribute, French value]
-  let titleOrig = document.title;
-  const collectI18n = () => {
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-      acceptNode: (n) => {
-        const p = n.parentNode;
-        if (!p || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.nodeName) || !norm(n.nodeValue)) return NodeFilter.FILTER_REJECT;
-        return NodeFilter.FILTER_ACCEPT;
-      },
-    });
-    while (walker.nextNode()) textOrig.set(walker.currentNode, walker.currentNode.nodeValue);
-    $$(I18N_ATTRS.map((a) => `[${a}]`).join(',')).forEach((el) => {
-      I18N_ATTRS.forEach((a) => { if (el.hasAttribute(a)) attrOrig.push([el, a, el.getAttribute(a)]); });
-    });
-    const desc = $('meta[name="description"]');
-    if (desc) attrOrig.push([desc, 'content', desc.getAttribute('content')]);
-  };
-  const translate = (fr) => {
-    if (lang !== 'nl') return fr;
-    const nl = NL.text[norm(fr)];
-    if (nl === undefined) return fr;
-    const lead = fr.match(/^\s*/)[0];
-    const trail = fr.match(/\s*$/)[0];
-    return lead + nl + trail;
   };
 
   // Links that depend on the language (WhatsApp pre-filled messages, e-mail)
@@ -137,33 +108,7 @@
       }
     });
   };
-
-  const langListeners = [];
-  const applyLang = () => {
-    const root = document.documentElement;
-    root.lang = lang;
-    root.setAttribute('data-lang', lang);
-    textOrig.forEach((fr, node) => {
-      const v = translate(fr);
-      if (node.nodeValue !== v) node.nodeValue = v;
-    });
-    attrOrig.forEach(([el, a, fr]) => el.setAttribute(a, translate(fr)));
-    document.title = translate(titleOrig);
-    $$('[data-only-lang]').forEach((el) => { el.hidden = el.dataset.onlyLang !== lang; });
-    $$('[data-set-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)));
-    refreshLinks();
-    langListeners.forEach((fn) => fn());
-    root.classList.remove('i18n-pending');
-  };
-  const setLang = (l) => {
-    lang = l === 'nl' ? 'nl' : 'fr';
-    try { localStorage.setItem('ay-lang', lang); } catch (e) { /* private mode */ }
-    applyLang();
-  };
-
-  collectI18n();
-  applyLang();
-  $$('[data-set-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+  refreshLinks();
 
   const year = $('#year');
   if (year) year.textContent = new Date().getFullYear();
@@ -467,7 +412,6 @@
   };
   updateStatus();
   setInterval(updateStatus, 60 * 1000);
-  langListeners.push(updateStatus);
 
   /* ---------------------------------------------------------
      Reviews carousel
@@ -884,7 +828,6 @@
     list.addEventListener('click', (e) => { const li = e.target.closest('.menu__opt'); if (li) choose(+li.dataset.i); });
     select.addEventListener('change', sync);
     if (select.form) select.form.addEventListener('reset', () => setTimeout(sync));
-    langListeners.push(() => { sync(); if (!list.hidden) render(); });
     sync();
   };
 
@@ -1004,7 +947,6 @@
     };
     tow.addEventListener('input', () => { if (tow.dataset.tried) validate(); });
     tow.addEventListener('change', () => { if (tow.dataset.tried) validate(); });
-    langListeners.push(() => { if (tow.dataset.tried) validate(); });
 
     tow.addEventListener('submit', (e) => {
       e.preventDefault();

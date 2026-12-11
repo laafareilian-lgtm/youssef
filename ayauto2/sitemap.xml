@@ -2,8 +2,16 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://ayautoservices.be/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ayautoservices.be/"/>
-    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ayautoservices.be/?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ayautoservices.be/nl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayautoservices.be/"/>
+  </url>
+  <url>
+    <loc>https://ayautoservices.be/nl/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ayautoservices.be/"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ayautoservices.be/nl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayautoservices.be/"/>
   </url>
 </urlset>
